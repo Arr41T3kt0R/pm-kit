@@ -1,0 +1,21 @@
+{
+  "name": "pm-kit",
+  "displayName": "pm-kit",
+  "version": "0.1.0",
+  "description": "Project management skills for any AI agent, even a small text-only model: Excel plans with a Gantt chart, plan review, risk log, status decks, status emails and meeting minutes.",
+  "author": { "name": "Aleksandr Vakhrushev", "url": "https://github.com/Arr41T3kt0R" },
+  "homepage": "https://github.com/Arr41T3kt0R/pm-kit",
+  "repository": "https://github.com/Arr41T3kt0R/pm-kit",
+  "license": "MIT",
+  "keywords": ["project-management", "project-plan", "gantt-chart", "excel", "powerpoint", "status-report", "meeting-minutes", "risk-management", "agent-skills"],
+  "commands": [
+    "./commands/pm.md",
+    "./commands/pm-plan.md",
+    "./commands/pm-review.md",
+    "./commands/pm-raid.md",
+    "./commands/pm-status.md",
+    "./commands/pm-deck.md",
+    "./commands/pm-note.md"
+  ],
+  "agents": ["./adapters/claude/pm-kit.md", "./adapters/claude/pptx-deck.md"]
+}

@@ -48,6 +48,10 @@ Read [docs/DESIGN.md](docs/DESIGN.md) first. The rules that reviews check most o
 5. **Route by what the agent can do,** not by how strong the model is: "can open images", "has a Google connector", "has PowerPoint or LibreOffice".
 6. **Nothing goes outside without a "yes":** emails stay drafts, uploads ask first.
 
+## Releases
+
+A release bumps `version` in `.claude-plugin/plugin.json` and in the `pm-kit` entry of `.claude-plugin/marketplace.json` (Claude Code updates the plugin only when the version changes), then gets a tag `vX.Y.Z` and a GitHub release.
+
 ## Pull requests
 
 - One pull request, one change. Keep the diff small and leave unrelated code alone.

@@ -65,6 +65,19 @@ class SpecTest(unittest.TestCase):
             self.assertIn(fields.get("model", "inherit"), ("inherit",), f)
 
 
+class PluginManifestTest(unittest.TestCase):
+    def test_plugin_and_marketplace_agree(self):
+        import json
+        folder = os.path.join(REPO, ".claude-plugin")
+        with open(os.path.join(folder, "plugin.json"), encoding="utf-8") as f:
+            plugin = json.load(f)
+        with open(os.path.join(folder, "marketplace.json"), encoding="utf-8") as f:
+            entry = [p for p in json.load(f)["plugins"] if p["name"] == plugin["name"]][0]
+        self.assertEqual(entry["version"], plugin["version"], "bump both versions together")
+        for path in plugin["commands"] + plugin["agents"]:
+            self.assertTrue(os.path.isfile(os.path.join(REPO, path)), path)
+
+
 @unittest.skipIf(os.name == "nt" or not shutil.which("bash"), "install.sh needs bash")
 class InstallTest(unittest.TestCase):
     def test_install_into_a_clean_home_and_run_from_both_folders(self):

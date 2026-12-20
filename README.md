@@ -53,6 +53,16 @@ Most skills expect a strong model that builds files itself and checks them by lo
 
 ## Quick start
 
+In Claude Code, install it as a plugin in one step:
+
+```text
+/plugin install pm-kit --marketplace Arr41T3kt0R/pm-kit
+```
+
+The commands then come as `/pm-kit:pm`, `/pm-kit:pm-plan` and so on. Python 3.9 or newer is needed; the Python packages install themselves on first use.
+
+For Codex, OpenCode, Gemini CLI and other harnesses, or for plain `/pm` commands in Claude Code, use the installer:
+
 ```bash
 git clone https://github.com/Arr41T3kt0R/pm-kit.git
 cd pm-kit
