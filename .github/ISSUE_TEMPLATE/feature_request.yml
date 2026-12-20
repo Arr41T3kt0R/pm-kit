@@ -1,0 +1,23 @@
+name: Feature request
+description: A new check, a new kind of slide or file, a new source format
+labels: [enhancement]
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: The case
+      description: What you are trying to do as a project manager and where the kit falls short today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The behavior you want. If it is a new check, what should the WARN or ERR say.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A sample JSON, input file or the expected output. Use fictional data.

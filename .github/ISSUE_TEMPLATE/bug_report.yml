@@ -1,0 +1,59 @@
+name: Bug report
+description: A script fails, builds a wrong file or reports a wrong problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a security problem, do not open an issue: see SECURITY.md.
+        Remove names, numbers and other private data from the files you attach.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - pm-kit (router, /pm, /pm-status)
+        - project-plan
+        - plan-review
+        - raid-log
+        - status-deck
+        - status-note
+        - xlsx-check
+        - pptx-deck
+        - installer
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked for, what you got and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The command or the request to the agent. Attach the JSON or the input file if you can.
+      placeholder: python3 skills/pm-kit/scripts/pm.py plan build plan.json -o Plan.xlsx
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Script report
+      description: The full output of the script, with the OK, WARN and ERR lines and the Result line.
+      render: text
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and model
+      placeholder: Claude Code + Claude Haiku, Codex, OpenCode + DeepSeek, ...
+  - type: input
+    id: env
+    attributes:
+      label: OS and Python
+      placeholder: macOS 15, Python 3.11; PowerPoint / LibreOffice installed or not
+    validations:
+      required: true
