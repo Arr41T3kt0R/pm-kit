@@ -112,7 +112,7 @@ The general form of the report: lines `LEVEL  address: message`, and the last li
 
 ### MS Project XML
 
-MSPDI: Project/Name, StartDate, Tasks (UID, ID, Name, OutlineLevel, OutlineNumber, Start, Finish, Duration `PT…H0M0S`, Milestone, Summary, PercentComplete, ConstraintType 4 and ConstraintDate = start, so that MS Project does not move the dates, PredecessorLink FS with LinkLag), Resources and Assignments by `owner`, Baseline. The build is checked by reading it back: tasks, dates and links match plan.json.
+MSPDI: Project/Name, StartDate, Tasks (UID, ID, Name, OutlineLevel, OutlineNumber, Start, Finish, Duration `PT…H0M0S`, Milestone, Summary, PercentComplete, ConstraintType 4 and ConstraintDate = start, so that MS Project does not move the dates, PredecessorLink FS with LinkLag), Resources and Assignments by `owner`, Baseline. The build is checked by reading it back: tasks, dates and links match plan.json. The kit does not write `.mpp`: it is a closed binary format that only MS Project writes reliably, so the XML is the hand-over format and the user saves an `.mpp` from Project once if needed. Edits made in Project come back through `plan import` of the saved XML.
 
 ### xlsx-check
 

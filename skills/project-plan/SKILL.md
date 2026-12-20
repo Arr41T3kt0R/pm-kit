@@ -28,7 +28,7 @@ Talk to the user about tasks, dates and people. Do not use the words JSON, scrip
 4. **Check the format:** `pm.py plan check plan.json`. Fix `ERR` and check again.
 5. **Show the plan as text:** `pm.py plan show plan.json`. Retell the stages, milestones and the end date to the user and ask if it is all right. No answer: go on.
 6. **Build the Excel:** `pm.py plan build plan.json -o Plan.xlsx`. The script checks the file itself. Fix `ERR` in `plan.json` and build again, at most three times.
-7. **MS Project is needed** (the user mentioned MS Project, ProjectLibre or XML): add `--xml Plan.xml` to step 6 and say: "Open Plan.xml in MS Project: File → Open, file type XML".
+7. **MS Project is needed** (the user mentioned MS Project, ProjectLibre or XML): add `--xml Plan.xml` to step 6 and say how to open it: "Open Plan.xml in MS Project: File → Open, file type XML". The details, including `.mpp` and Mac, are in the "MS Project" section below.
 8. **Ask about Google:** "Upload the plan to Google Sheets?" Do not upload without an answer.
    - "No": hand over the Excel.
    - "Yes", and you have a Google Drive tool that uploads a file with conversion to a Google Sheet: upload `Plan.xlsx`. Then read all the sheets of the resulting table with the Google Sheets tool (cell values) and save them to `export.json` as `{"Plan": [[...], ...], "Gantt": [[...], ...]}`. Compare: `pm.py xlsx-compare Plan.xlsx export.json`. Retell the differences in plain words. Hand over the link.
@@ -44,9 +44,17 @@ Talk to the user about tasks, dates and people. Do not use the words JSON, scrip
 
 If the user edited the Excel by hand or sent a plan in Excel, turn it into a plan: `pm.py plan import Plan.xlsx -o plan.json`. If `plan.json` already exists, the script writes a new version next to it. Compare the tasks and dates with the old version (`pm.py plan show` for both) and retell the user what changed.
 
+## MS Project
+
+- **Why XML and not `.mpp`.** `.mpp` is a closed binary format that only MS Project itself can write reliably. XML is the documented exchange format of the same Project. The script reads the built file back and checks the tasks, dates, links, owners and baseline. If the user asks for `.mpp`, do not promise it, do not build it by hand and do not install paid libraries without the user's consent. Explain why in plain words and hand over the XML.
+- **How to open it.** In MS Project for Windows: File → Open, file type "XML". To get an `.mpp`, choose File → Save As once in Project and pick the `.mpp` format. There is no MS Project for macOS: suggest a Windows computer, the web version of Project, or the free ProjectLibre, which opens this XML. If Project is not installed on this computer, say so, and do not silently open another file instead.
+- **What you see after opening.** Stages are summary tasks, work items are subtasks, `after` links are finish-to-start links, `owner` becomes resources, the baseline becomes baseline dates. Tasks carry the "Start No Earlier Than" constraint, so Project does not move the dates by itself. If something differs from `pm.py plan show` after opening, tell the user and do not edit the file by hand.
+- **Edits made in Project.** The user changed the plan in Project and wants it taken into account: ask for "File → Save As → XML Format" and the file. Then `pm.py plan import Plan.xml -o plan.json`. If `plan.json` already exists, the script writes a new version next to it. Compare both versions (`pm.py plan show`), retell what changed and repeat steps 4-6.
+
 ## Before you hand over
 
 1. The plan has milestones, the work items have owners, or the user knows where they are missing.
 2. Dates and owners come from the sources or the user's answers.
 3. The Excel check passed without `ERR`.
 4. Upload to Google only after a "yes", the comparison is done, the differences are named.
+5. If `.mpp` was requested, the user knows why they got XML and how to open it in Project.
