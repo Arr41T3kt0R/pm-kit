@@ -12,6 +12,8 @@ The model writes the content as JSON; scripts build the files and check every on
 ![Claude Code](https://img.shields.io/badge/Claude_Code-skill-black.svg)
 ![Codex](https://img.shields.io/badge/Codex-skill-black.svg)
 ![OpenCode](https://img.shields.io/badge/OpenCode-skill-black.svg)
+[![Last commit](https://img.shields.io/github/last-commit/Arr41T3kt0R/pm-kit.svg)](https://github.com/Arr41T3kt0R/pm-kit/commits/main)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 <img src="docs/images/overview.png" alt="Eight slides of a fictional bike-share launch plan built from examples/example.json: cover, table with a chart and risk cards, KPI cards, line and bar charts, section divider, Gantt chart, roadmap, checkpoints with gauges" width="820">
 
@@ -207,6 +209,10 @@ python3 evals/run.py --harness claude    # scenarios through a harness
 - `copy` moves a slide from another deck as is; colors set by hand stay. To restyle a slide, the model reads it with `extract` and builds it again.
 - PDF input needs `pdftotext` or `pypdf`. The skills install `python-pptx`, `openpyxl` and PyMuPDF themselves on first use if they are missing.
 - On Windows, write specs with `extract -o spec.json`: redirecting with `>` breaks the encoding.
+
+## Contributing
+
+Bug reports, new checks and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the checks to run and the rules of the kit. Security problems go to [SECURITY.md](SECURITY.md), not to issues.
 
 ## License
 
