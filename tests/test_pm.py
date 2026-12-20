@@ -9,7 +9,7 @@ ENV = dict(os.environ, PM_KIT_NO_RECALC="1")  # do not start Excel or LibreOffic
 
 
 def pm(*args, env=None):
-    return subprocess.run([sys.executable, PM] + [str(a) for a in args], capture_output=True, text=True,
+    return subprocess.run([sys.executable, PM] + [str(a) for a in args], capture_output=True, text=True, encoding="utf-8",
                           env=env or ENV)
 
 

@@ -10,7 +10,7 @@ ENV = dict(os.environ, PM_KIT_NO_RECALC="1")
 
 
 def run(script, *args):
-    return subprocess.run([sys.executable, script] + [str(a) for a in args], capture_output=True, text=True, env=ENV)
+    return subprocess.run([sys.executable, script] + [str(a) for a in args], capture_output=True, text=True, encoding="utf-8", env=ENV)
 
 
 def pm(*args):

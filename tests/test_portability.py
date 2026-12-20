@@ -84,7 +84,7 @@ class InstallTest(unittest.TestCase):
         home = tempfile.mkdtemp()
         try:
             env = dict(os.environ, HOME=home, PYTHON=os.path.join(home, "no-python"))  # skip pip here
-            r = subprocess.run(["bash", os.path.join(REPO, "install.sh")], env=env, capture_output=True, text=True)
+            r = subprocess.run(["bash", os.path.join(REPO, "install.sh")], env=env, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stderr)
             for name in NAMES:
                 shared = os.path.join(home, ".agents", "skills", name)
@@ -99,7 +99,7 @@ class InstallTest(unittest.TestCase):
                 example = os.path.join(skill_dir, "..", "pm-kit", "examples", "plan.json")
                 r = subprocess.run([sys.executable, pm, "plan", "build", example, "-o",
                                     os.path.join(out, "Plan-%s.xlsx" % folder.strip("."))],
-                                   env=dict(os.environ, PM_KIT_NO_RECALC="1"), capture_output=True, text=True)
+                                   env=dict(os.environ, PM_KIT_NO_RECALC="1"), capture_output=True, text=True, encoding="utf-8")
                 with self.subTest(folder=folder):
                     self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
                     self.assertIn("errors 0", r.stdout.strip().splitlines()[-1])

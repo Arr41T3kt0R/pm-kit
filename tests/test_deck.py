@@ -11,7 +11,7 @@ def build(spec, tmp):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(spec, f, ensure_ascii=False)
     out = os.path.join(tmp, "s.pptx")
-    r = subprocess.run([sys.executable, DECK, "build", path, "-o", out], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, DECK, "build", path, "-o", out], capture_output=True, text=True, encoding="utf-8")
     return r, out
 
 
@@ -20,7 +20,7 @@ class DeckTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "ex.pptx")
             r = subprocess.run([sys.executable, DECK, "build", os.path.join(ROOT, "examples", "example.json"),
-                                "-o", out], capture_output=True, text=True)
+                                "-o", out], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             shapes = [sh for s in Presentation(out).slides for sh in s.shapes]
             self.assertTrue(any(sh.has_table for sh in shapes))
@@ -100,11 +100,11 @@ class DeckTest(unittest.TestCase):
                 self.assertIn("South district\nStations", slides[1])  # the parent task is the gray note under the name
                 self.assertIn("Fleet", slides[2])
                 self.assertTrue(any(sh.has_table for sh in Presentation(out).slides[2].shapes))
-                r = subprocess.run([sys.executable, DECK, "extract", url + "login.html"], capture_output=True, text=True)
+                r = subprocess.run([sys.executable, DECK, "extract", url + "login.html"], capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(r.returncode, 1)
                 self.assertIn("web page", r.stdout)
                 open(os.path.join(tmp, "x.mpp"), "wb").close()
-                r = subprocess.run([sys.executable, DECK, "extract", os.path.join(tmp, "x.mpp")], capture_output=True, text=True)
+                r = subprocess.run([sys.executable, DECK, "extract", os.path.join(tmp, "x.mpp")], capture_output=True, text=True, encoding="utf-8")
                 self.assertIn("XML", r.stdout)
             finally:
                 srv.shutdown()
@@ -198,7 +198,7 @@ class DeckTest(unittest.TestCase):
                                      {"op": "move", "slide": 3, "after": 0},
                                      {"op": "add", "after": 1, "slide": {"title": "New", "blocks": [
                                          {"type": "text", "text": "a"}]}}]}, f, ensure_ascii=False)
-            run = lambda: subprocess.run([sys.executable, DECK, "edit", src, edits], capture_output=True, text=True)
+            run = lambda: subprocess.run([sys.executable, DECK, "edit", src, edits], capture_output=True, text=True, encoding="utf-8")
             r = run()
             self.assertEqual(r.returncode, 0, r.stdout)
             r2 = run()
@@ -216,7 +216,7 @@ class DeckTest(unittest.TestCase):
             edits = os.path.join(tmp, "e.json")
             with open(edits, "w", encoding="utf-8") as f:
                 json.dump({"edits": [{"op": "cell", "slide": 1, "shape": 2, "row": 1, "col": 1, "text": "x"}]}, f)
-            r = subprocess.run([sys.executable, DECK, "edit", src, edits], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "edit", src, edits], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 1)
             self.assertIn("is not a table", r.stdout)
             self.assertFalse(os.path.exists(os.path.join(tmp, "Report_v2.pptx")))
@@ -225,7 +225,7 @@ class DeckTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "ex.pptx")
             subprocess.run([sys.executable, DECK, "build", os.path.join(ROOT, "examples", "example.json"), "-o", out],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
             other = self.make_template(tmp)
             chart_id = next(sh.shape_id for sh in Presentation(out).slides[1].shapes if sh.has_chart)
             edits = os.path.join(tmp, "e.json")
@@ -237,7 +237,7 @@ class DeckTest(unittest.TestCase):
                     {"op": "copy", "from": other, "slide": 1, "after": 8},
                     {"op": "hide", "slide": 3},
                     {"op": "notes", "slide": "all", "text": ""}]}, f, ensure_ascii=False)
-            r = subprocess.run([sys.executable, DECK, "edit", out, edits], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "edit", out, edits], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             slides = list(Presentation(os.path.join(tmp, "ex_v2.pptx")).slides)
             self.assertEqual(len(slides), 10)
@@ -247,7 +247,7 @@ class DeckTest(unittest.TestCase):
             self.assertEqual(slides[3]._element.get("show"), "0")
             self.assertIn("Revenue 42", " ".join(sh.text_frame.text for sh in slides[9].shapes if sh.has_text_frame))
             r = subprocess.run([sys.executable, DECK, "pick", os.path.join(tmp, "ex_v2.pptx"), "2,10"],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             self.assertEqual(len(Presentation(os.path.join(tmp, "ex_v2 (slides 2, 10).pptx")).slides), 2)
 
@@ -367,7 +367,7 @@ class DeckTest(unittest.TestCase):
         edits = os.path.join(os.path.dirname(src), "e.json")
         with open(edits, "w", encoding="utf-8") as f:
             json.dump({"edits": ops}, f, ensure_ascii=False)
-        return subprocess.run([sys.executable, DECK, "edit", src, edits] + list(extra), capture_output=True, text=True)
+        return subprocess.run([sys.executable, DECK, "edit", src, edits] + list(extra), capture_output=True, text=True, encoding="utf-8")
 
     def assert_clean_archive(self, path, slides):
         import zipfile
@@ -418,7 +418,7 @@ class DeckTest(unittest.TestCase):
             with open(bad, "w") as f:
                 f.write("not a presentation")
             for args in (["show", bad], ["edit", src], ["edit", src, os.path.join(tmp, "missing.json")]):
-                r = subprocess.run([sys.executable, DECK] + args, capture_output=True, text=True)
+                r = subprocess.run([sys.executable, DECK] + args, capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(r.returncode, 1, args)
                 self.assertNotIn("Traceback", r.stderr)
 
@@ -435,12 +435,12 @@ class DeckTest(unittest.TestCase):
             other = os.path.join(tmp, "other.json")
             with open(other, "w", encoding="utf-8") as f:
                 json.dump(spec, f)
-            r = subprocess.run([sys.executable, DECK, "build", other, "-o", out], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "build", other, "-o", out], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             self.assertIn("s_v2.pptx", r.stdout)
             self.assertIn("INFO", r.stdout)
             self.assertTrue(os.path.isfile(os.path.join(tmp, "s_v2.pptx")))
-            subprocess.run([sys.executable, DECK, "build", other, "-o", out], capture_output=True, text=True)
+            subprocess.run([sys.executable, DECK, "build", other, "-o", out], capture_output=True, text=True, encoding="utf-8")
             self.assertFalse(os.path.exists(os.path.join(tmp, "s_v3.pptx")))  # a rebuild writes to its own _v2
             tpl = os.path.join(tmp, "tpl.pptx")
             Presentation().save(tpl)
@@ -448,7 +448,7 @@ class DeckTest(unittest.TestCase):
                 before = f.read()
             r, _ = build({"template": "tpl.pptx", "slides": spec["slides"]}, tmp)
             r = subprocess.run([sys.executable, DECK, "build", os.path.join(tmp, "s.json"), "-o", tpl],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 1)
             self.assertIn("same as the template", r.stdout)
             with open(tpl, "rb") as f:
@@ -470,7 +470,7 @@ class DeckTest(unittest.TestCase):
                            tmp)
             self.assertEqual(r.returncode, 0, r.stdout)
             self.assertEqual(len(Presentation(out).slides), 1)
-            r = subprocess.run([sys.executable, DECK, "extract", potx], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "extract", potx], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stderr)
 
     # ----- encodings
@@ -481,11 +481,11 @@ class DeckTest(unittest.TestCase):
             path, out = os.path.join(tmp, "u.json"), os.path.join(tmp, "u.pptx")
             with open(path, "w", encoding="utf-16") as f:  # with BOM, as PowerShell 5.1 writes it
                 json.dump(spec, f, ensure_ascii=False)
-            r = subprocess.run([sys.executable, DECK, "build", path, "-o", out], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "build", path, "-o", out], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             dest = os.path.join(tmp, "spec.json")
             r = subprocess.run([sys.executable, DECK, "extract", out, "--spec", "-o", dest], capture_output=True,
-                               text=True)
+                               text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             with open(dest, encoding="utf-8") as f:
                 self.assertIn("Привет", f.read())
@@ -526,7 +526,7 @@ class DeckTest(unittest.TestCase):
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(spec, f, ensure_ascii=False)
                 r = subprocess.run([sys.executable, DECK, "build", path, "-o", os.path.join(tmp, "c.pptx")],
-                                   capture_output=True, text=True)
+                                   capture_output=True, text=True, encoding="utf-8")
                 self.assertIn(r.returncode, (0, 1), name)
                 self.assertNotIn("Traceback", r.stderr, "%s: %s" % (name, r.stderr))
                 if name in ("w string", "w zero", "tone list", "kpi null", "theme number"):
@@ -556,7 +556,7 @@ class DeckTest(unittest.TestCase):
                 json.dump({"edits": [{"op": "replace", "find": "240", "to": "252"},
                                      {"op": "add", "after": 2, "slide": {"title": "N", "blocks": [
                                          {"type": "text", "text": "x"}]}}]}, f, ensure_ascii=False)
-            r = subprocess.run([sys.executable, DECK, "edit", out, edits], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "edit", out, edits], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             p = Presentation(os.path.join(tmp, "s_v2.pptx"))
             body = "\n".join(sh.text_frame.text for sh in p.slides[1].shapes if sh.has_text_frame)
@@ -566,7 +566,7 @@ class DeckTest(unittest.TestCase):
             with open(edits, "w", encoding="utf-8") as f:
                 json.dump({"edits": [{"op": "move", "slide": 3, "after": 0}]}, f)
             r = subprocess.run([sys.executable, DECK, "edit", os.path.join(tmp, "s_v2.pptx"), edits],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             nums = [[sh.text_frame.text for sh in sl.shapes if sh.has_text_frame][-1]
                     for sl in Presentation(os.path.join(tmp, "s_v3.pptx")).slides]
@@ -604,7 +604,7 @@ class DeckTest(unittest.TestCase):
             edits = os.path.join(tmp, "e.json")
             with open(edits, "w", encoding="utf-8") as f:
                 json.dump({"edits": [{"op": "remove", "slide": 1, "shape": sid}]}, f)
-            r = subprocess.run([sys.executable, DECK, "edit", out, edits], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, DECK, "edit", out, edits], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stdout)
             sl = Presentation(os.path.join(tmp, "s_v2.pptx")).slides[0]
             texts = [sh.text_frame.text for sh in sl.shapes if sh.has_text_frame]
@@ -680,7 +680,7 @@ class FiguresTest(unittest.TestCase):
             self.assertIn("INFO sources: slide numbers are not checked", r.stdout)
             self.assertIn("warnings 0", r.stdout)
             r, _ = build(self.spec(tmp, "South: 1.2 million and 45 million"), tmp)
-            t = subprocess.run([sys.executable, DECK, "trace", os.path.join(tmp, "s.json")], capture_output=True, text=True)
+            t = subprocess.run([sys.executable, DECK, "trace", os.path.join(tmp, "s.json")], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(t.returncode, 0, t.stdout)
             self.assertIn("q1 = 2\u00a0000\u00a0000 - sum(Amount) · b.csv", t.stdout)
             self.assertIn("\"1.2 million\" - b.csv!C2", t.stdout)
