@@ -35,3 +35,34 @@ jobs:
         run: |
           python skills/pm-kit/scripts/pm.py plan build skills/pm-kit/examples/plan.json -o "$RUNNER_TEMP/Plan.xlsx"
           python skills/pptx-deck/scripts/deck.py build skills/pptx-deck/examples/example.json -o "$RUNNER_TEMP/example.pptx"
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install with install.ps1
+        shell: powershell
+        run: |
+          powershell -ExecutionPolicy Bypass -File install.ps1
+          foreach ($s in Get-ChildItem skills -Directory) {
+            foreach ($root in "$HOME\.agents\skills", "$HOME\.claude\skills") {
+              if (-not (Test-Path "$root\$($s.Name)\SKILL.md")) { throw "missing $root\$($s.Name)" }
+            }
+          }
+          python -c "import pptx, openpyxl"
+      - name: Tests
+        env:
+          PM_KIT_NO_RECALC: "1"
+        run: python -m unittest discover -s tests -v
+      - name: Build the examples from the installed skills
+        shell: powershell
+        run: |
+          $Skill = "$HOME\.agents\skills\project-plan"
+          python "$Skill\..\pm-kit\scripts\pm.py" plan build "$Skill\..\pm-kit\examples\plan.json" -o "$env:RUNNER_TEMP\Plan.xlsx"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python "$HOME\.agents\skills\pptx-deck\scripts\deck.py" build "$HOME\.agents\skills\pptx-deck\examples\example.json" -o "$env:RUNNER_TEMP\example.pptx"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
