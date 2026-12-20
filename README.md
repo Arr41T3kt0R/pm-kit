@@ -7,6 +7,7 @@
 Skills for Claude Code, Codex, OpenCode and any harness that reads `AGENTS.md`: a project plan in Excel with a Gantt chart, plan review, a risk log, a status deck, a status email and meeting minutes, plus the pptx-deck skill for any PowerPoint presentation.
 The model writes the content as JSON; scripts build the files and check every one of them.
 
+[![Tests](https://github.com/Arr41T3kt0R/pm-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/Arr41T3kt0R/pm-kit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-skill-black.svg)
