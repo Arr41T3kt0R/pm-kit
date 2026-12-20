@@ -39,7 +39,7 @@ for SRC in "$REPO"/skills/*/; do
   fi
   echo "Skill $NAME: $DEST"
 done
-echo "Codex and OpenCode read ~/.agents/skills, Claude Code reads ~/.claude/skills"
+echo "Codex, OpenCode, Gemini CLI, DeepSeek Harness and others read ~/.agents/skills, Claude Code reads ~/.claude/skills"
 
 mkdir -p "$HOME/.config/opencode/commands" "$HOME/.config/opencode/agents"
 cp "$REPO"/commands/*.md "$HOME/.config/opencode/commands/"
