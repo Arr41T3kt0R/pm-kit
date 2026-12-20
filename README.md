@@ -13,6 +13,7 @@ The model writes the content as JSON; scripts build the files and check every on
 ![Claude Code](https://img.shields.io/badge/Claude_Code-skill-black.svg)
 ![Codex](https://img.shields.io/badge/Codex-skill-black.svg)
 ![OpenCode](https://img.shields.io/badge/OpenCode-skill-black.svg)
+[![Context7](https://img.shields.io/badge/Context7-docs-blue.svg)](https://context7.com/arr41t3kt0r/pm-kit)
 [![Last commit](https://img.shields.io/github/last-commit/Arr41T3kt0R/pm-kit.svg)](https://github.com/Arr41T3kt0R/pm-kit/commits/main)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
