@@ -1,0 +1,3 @@
+{"files": ["meeting*.json", "*.md", "*.docx"],
+ "run": [["pm", "note", "mom", "meeting*.json", "-o", "check-mom.md"]],
+ "contains": {"meeting*.json": ["Tom Reyes", "2027-05-10", "supplier"]}}

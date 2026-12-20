@@ -1,0 +1,126 @@
+{
+  "name": "default",
+  "font": "Arial",
+  "colors": {
+    "bg": "F2F3F5",
+    "card": "FFFFFF",
+    "text": "1E1E22",
+    "muted": "76767F",
+    "line": "E3E4E8",
+    "rule": "1E1E22",
+    "accent": "2E70ED",
+    "accent_text": "1A4FC4",
+    "accent_tint": "EAF1FE"
+  },
+  "tones": {
+    "blue": {
+      "strong": "2E70ED",
+      "text": "1A4FC4",
+      "tint": "EEF3FF",
+      "border": "C9D8FB"
+    },
+    "green": {
+      "strong": "21A038",
+      "text": "21A038",
+      "tint": "E8F5EC",
+      "border": "C5E6CE"
+    },
+    "orange": {
+      "strong": "C9480E",
+      "text": "E58A00",
+      "tint": "FFF1E6",
+      "border": "FBD9BC"
+    },
+    "red": {
+      "strong": "E53935",
+      "text": "E53935",
+      "tint": "FDECEC",
+      "border": "F7C6C5"
+    },
+    "gray": {
+      "strong": "6B6E78",
+      "series": "D1D4D9",
+      "text": "76767F",
+      "tint": "F7F7F8",
+      "border": "E3E4E8"
+    },
+    "dark": {
+      "strong": "1B1D22",
+      "text": "FFFFFF",
+      "tint": "1B1D22",
+      "border": "1B1D22",
+      "fg": "FFFFFF",
+      "muted": "C9CDD4"
+    }
+  },
+  "series": [
+    "2E70ED",
+    "21A038",
+    "F0A030",
+    "C5C8D0",
+    "E53935",
+    "1A4FC4",
+    "8C5CD6",
+    "13A3B5"
+  ],
+  "sizes": {
+    "cover": 40,
+    "cover_sub": 20,
+    "section": 36,
+    "title": 24,
+    "subtitle": 14,
+    "heading": 16,
+    "body": 13,
+    "small": 11,
+    "tag": 10,
+    "kpi": 40,
+    "table": 12,
+    "table_head": 10,
+    "table_min": 8,
+    "chart": 11,
+    "kicker": 10,
+    "footer": 9,
+    "roadmap": 10,
+    "roadmap_min": 7
+  },
+  "radius": 0.12,
+  "margin": 0.3,
+  "gap": 0.18,
+  "pad": 0.28,
+  "dark": {
+    "bg": "1B1D22",
+    "text": "FFFFFF",
+    "muted": "A3A8B3",
+    "accent": "2E70ED"
+  },
+  "cover_dark": true,
+  "page_numbers": true,
+  "status": {
+    "done": {
+      "fill": "1E1E22",
+      "text": "FFFFFF"
+    },
+    "work": {
+      "fill": "2E70ED",
+      "text": "FFFFFF"
+    },
+    "plan": {
+      "fill": "C5C8D0",
+      "text": "1E1E22"
+    },
+    "late": {
+      "fill": "FFFFFF",
+      "border": "E53935",
+      "text": "E53935"
+    },
+    "risk": {
+      "fill": "E53935",
+      "text": "FFFFFF"
+    },
+    "ok": {
+      "fill": "21A038",
+      "text": "FFFFFF"
+    }
+  },
+  "milestone": "E53935"
+}

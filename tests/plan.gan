@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Bike share"><tasks>
+<task id="1" name="Stations" start="2027-01-04" duration="0" complete="0">
+ <task id="2" name="North district" start="2027-01-04" duration="80" complete="100"><depend id="3" type="2"/></task>
+ <task id="3" name="South district" start="2027-04-01" duration="80" complete="30"/>
+</task>
+<task id="4" name="Launch" start="2027-07-01" duration="0" complete="0" meeting="true"/>
+</tasks></project>

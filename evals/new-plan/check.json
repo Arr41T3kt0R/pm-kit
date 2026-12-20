@@ -1,0 +1,3 @@
+{"files": ["plan*.json", "*.xlsx", "*.xml"],
+ "run": [["pm", "plan", "check", "plan*.json"], ["pm", "xlsx-check", "*.xlsx"]],
+ "contains": {"plan*.json": ["Maya Chen", "Tom Reyes", "Ana Silva", "2027-07-01"]}}

@@ -1,0 +1,30 @@
+{
+  "project": "Harbor Bikes city bike-share launch",
+  "today": "2027-05-03",
+  "calendar": {"workdays": [1, 2, 3, 4, 5], "holidays": ["2027-05-10"]},
+  "people": {"Maya Chen": {"capacity": 1}, "Tom Reyes": {"capacity": 1}, "Ana Silva": {"capacity": 1}},
+  "tasks": [
+    {"id": "1", "name": "Stations"},
+    {"id": "1.1", "parent": "1", "name": "North district", "owner": "Maya Chen",
+     "start": "2027-01-11", "end": "2027-03-31", "done": 100,
+     "baseline": {"start": "2027-01-11", "end": "2027-03-26"}},
+    {"id": "1.2", "parent": "1", "name": "South district", "owner": "Tom Reyes",
+     "start": "2027-04-01", "end": "2027-06-30", "done": 20, "after": ["1.1"],
+     "baseline": {"start": "2027-04-01", "end": "2027-06-25"}},
+    {"id": "2", "name": "Bike fleet"},
+    {"id": "2.1", "parent": "2", "name": "Bike purchase", "owner": "Ana Silva",
+     "start": "2027-02-01", "end": "2027-04-30", "done": 100,
+     "baseline": {"start": "2027-02-01", "end": "2027-04-23"}},
+    {"id": "2.2", "parent": "2", "name": "Assembly and tagging", "owner": "Ana Silva",
+     "start": "2027-05-03", "end": "2027-06-18", "done": 10, "after": ["2.1"]},
+    {"id": "3", "name": "Service"},
+    {"id": "3.1", "parent": "3", "name": "Mobile app", "owner": "Maya Chen",
+     "start": "2027-04-01", "end": "2027-06-11", "done": 60, "after": ["1.1"],
+     "baseline": {"start": "2027-04-01", "end": "2027-06-04"}},
+    {"id": "3.2", "parent": "3", "name": "Staff training", "owner": "Maya Chen",
+     "start": "2027-06-21", "end": "2027-06-25", "done": 0, "after": ["3.1", "2.2"]},
+    {"id": "4", "name": "Stations ready", "milestone": true, "start": "2027-07-01", "after": ["1.2"]},
+    {"id": "5", "name": "Bike-share launch", "milestone": true, "start": "2027-07-02",
+     "after": ["4", {"id": "3.2", "lag": 1}]}
+  ]
+}

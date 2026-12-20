@@ -1,0 +1,3 @@
+{"files": ["status*.json", "spec*.json", "*.pptx", "*.md"],
+ "no_warn": [["deck", "trace", "spec*.json"]],
+ "run": [["deck", "build", "spec*.json", "-o", "check.pptx"]]}

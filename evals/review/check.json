@@ -1,0 +1,2 @@
+{"files": ["plan*.json", "Review*.md"],
+ "contains": {"Review*.md": ["Station installation", "Bike purchase"]}}

@@ -1,0 +1,1 @@
+Build a plan for the launch of a city bike-share in Excel. Start January 11, 2027, launch July 1, 2027. Stages: stations (North and South districts), bike purchase, mobile app, pilot operation, launch. Team: Maya Chen - stations, Tom Reyes - bike purchase, Ana Silva - app. Do not upload to Google. Also make a file for MS Project.

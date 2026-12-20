@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project"><Name>Bike share</Name><Tasks>
+<Task><UID>0</UID><ID>0</ID><Name>Bike share</Name><OutlineLevel>0</OutlineLevel><Summary>1</Summary></Task>
+<Task><UID>1</UID><Name>Stations</Name><OutlineLevel>1</OutlineLevel><Summary>1</Summary><Start>2027-01-04T08:00:00</Start><Finish>2027-06-30T17:00:00</Finish></Task>
+<Task><UID>2</UID><Name>North district</Name><OutlineLevel>2</OutlineLevel><Summary>0</Summary><Start>2027-01-04T08:00:00</Start><Finish>2027-03-31T17:00:00</Finish><PercentComplete>100</PercentComplete></Task>
+<Task><UID>3</UID><Name>South district</Name><OutlineLevel>2</OutlineLevel><Summary>0</Summary><Start>2027-04-01T08:00:00</Start><Finish>2027-06-30T17:00:00</Finish><PercentComplete>20</PercentComplete><PredecessorLink><PredecessorUID>2</PredecessorUID></PredecessorLink></Task>
+<Task><UID>4</UID><Name>Fleet</Name><OutlineLevel>1</OutlineLevel><Summary>1</Summary></Task>
+<Task><UID>5</UID><Name>First batch</Name><OutlineLevel>2</OutlineLevel><Summary>0</Summary><Start>2027-02-01T08:00:00</Start><Finish>2027-04-30T17:00:00</Finish></Task>
+<Task><UID>6</UID><Name>Launch</Name><OutlineLevel>2</OutlineLevel><Summary>0</Summary><Milestone>1</Milestone><Start>2027-07-01T08:00:00</Start><Finish>2027-07-01T08:00:00</Finish><PredecessorLink><PredecessorUID>3</PredecessorUID></PredecessorLink></Task>
+</Tasks></Project>

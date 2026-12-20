@@ -1,0 +1,1 @@
+Make a presentation of three or four slides for management about the project spend in the first half-year from the file budget.csv: how much we spent in total, by area and by quarter, and how it compares with the plan.

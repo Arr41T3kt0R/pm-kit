@@ -1,0 +1,21 @@
+{"items": [
+  {"id": "R1", "type": "risk", "title": "Supplier delays the frames", "owner": "Tom Reyes",
+   "impact": "high", "probability": "medium", "mitigation": "Agree with a second supplier",
+   "due": "2027-05-20", "status": "open", "tasks": ["1.2"], "date": "2027-04-12"},
+  {"id": "R2", "type": "risk", "title": "Staff training may not finish before launch", "owner": "Maya Chen",
+   "impact": "high", "probability": "medium", "status": "open", "date": "2027-04-20"},
+  {"id": "A1", "type": "assumption", "title": "Supplier holds the bike price until the end of June", "owner": "Ana Silva",
+   "status": "open", "tasks": ["2.2"], "date": "2027-02-01"},
+  {"id": "A2", "type": "assumption", "title": "The city approves station sites without comments", "owner": "Tom Reyes",
+   "status": "open", "tasks": ["1.2"], "date": "2027-01-15"},
+  {"id": "I1", "type": "issue", "title": "The app failed the app store review", "owner": "Maya Chen",
+   "impact": "medium", "mitigation": "Fix the comments and resubmit", "due": "2027-04-23",
+   "status": "open", "tasks": ["3.1"], "date": "2027-04-16"},
+  {"id": "I2", "type": "issue", "title": "Bike delivery was a week late", "owner": "Ana Silva",
+   "impact": "medium", "mitigation": "Assembly started with the first batch", "due": "2027-04-30",
+   "status": "closed", "tasks": ["2.1"], "date": "2027-04-09"},
+  {"id": "D1", "type": "decision", "title": "We bring in a second frame supplier", "owner": "Ana Silva",
+   "date": "2027-05-03", "status": "closed", "tasks": ["2.2"]},
+  {"id": "D2", "type": "decision", "title": "Launch in early July, not June", "owner": "Maya Chen",
+   "date": "2027-03-15", "status": "closed", "tasks": ["5"]}
+]}

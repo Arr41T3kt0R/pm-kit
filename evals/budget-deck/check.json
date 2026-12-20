@@ -1,0 +1,2 @@
+{"files": ["*.pptx", "spec*.json"],
+ "no_warn": [["deck", "trace", "spec*.json"]]}

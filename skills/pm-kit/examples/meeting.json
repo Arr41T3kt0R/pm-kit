@@ -1,0 +1,14 @@
+{
+  "title": "Bike-share launch status meeting",
+  "date": "2027-05-03",
+  "participants": ["Maya Chen", "Tom Reyes", "Ana Silva"],
+  "agenda": ["South district slip", "Second frame supplier"],
+  "decisions": [
+    {"text": "We bring in a second frame supplier", "owner": "Ana Silva"}
+  ],
+  "actions": [
+    {"text": "Approve the contract", "owner": "Tom Reyes", "due": "2027-05-12"},
+    {"text": "Update the bike assembly schedule", "owner": "Ana Silva", "due": "2027-05-14"}
+  ],
+  "notes": ["North district delivered 3 days late", "Bike purchase is complete, assembly is on schedule"]
+}

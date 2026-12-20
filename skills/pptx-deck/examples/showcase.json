@@ -1,0 +1,33 @@
+{
+  "title": "Showcase: architecture and quality",
+  "footer": "Online store · platform review",
+  "slides": [
+    {"kicker": "Architecture", "title": "Orders go through one gateway, payments stay isolated",
+     "blocks": [{"type": "scheme",
+       "columns": [
+         [{"id": "channels", "title": "Channels", "items": [{"text": "Mobile app", "mark": true}, "Website", "Partner API"]}],
+         [{"id": "gateway", "title": "Gateway", "mark": true, "items": ["API Gateway", "Auth"]}],
+         [{"id": "orders", "title": "Orders", "mark": true, "items": ["Cart", "Checkout", "Order history"]},
+          {"id": "catalog", "title": "Catalog", "items": ["Products", "Search", "Prices"]}],
+         [{"id": "payments", "title": "Payments", "mark": true, "items": ["Payment service", "Fraud check"]},
+          {"id": "shared", "title": "Shared services", "cols": 2, "items": ["Customers", "Notifications", "Warehouse", "Analytics"]}]],
+       "links": [{"from": "channels", "to": "gateway", "text": "REST"},
+                 {"from": "gateway", "to": "orders"},
+                 {"from": "gateway", "to": "catalog"},
+                 {"from": "orders", "to": "payments", "text": "events", "both": true},
+                 {"from": "orders", "to": "shared"}],
+       "legend": {"mark": "Critical path", "plain": "Supporting"}}]},
+    {"kicker": "Quality", "title": "Defects fell below target in December",
+     "rows": [
+       [{"type": "kpi", "value": "0.9", "label": "Defects per release", "text": "Down from 1.42 in November", "tone": "green"},
+        {"type": "kpi", "value": "97%", "label": "Uptime", "text": "Target is 99.5%", "tone": "red"},
+        {"type": "kpi", "value": "14 min", "label": "Median fix time", "text": "Half of last quarter"}],
+       {"h": 2, "blocks": [
+        {"type": "bars", "w": 2, "heading": "Defects per release", "direction": "vertical",
+         "categories": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+         "series": [{"name": "Defects", "values": [1.6, 1.4, 1.3, 1.16, 1.42, 0.9], "tones": ["gray", "gray", "gray", "gray", "red", "green"]}],
+         "target": {"value": 1, "label": "target 1.0"}},
+        {"type": "gauge", "heading": "Test coverage",
+         "items": [{"value": 82, "label": "Backend"}, {"value": 64, "label": "Frontend"}]}]}]}
+  ]
+}
