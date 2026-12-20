@@ -3,8 +3,6 @@ title: pm-kit
 description: "Project management skills for any AI agent, even a small text-only model. Excel plans with a Gantt chart, plan review, RAID log, status decks, status emails and meeting minutes."
 ---
 
-**Project management skills for any AI agent, even a small text-only model.**
-
 pm-kit is a set of [Agent Skills](https://agentskills.io) for Claude Code, Codex, OpenCode, Gemini CLI and any harness that reads the standard. It builds a project plan in Excel with a Gantt chart, reviews the plan, keeps a risk log, and makes a status deck, a status email and meeting minutes. The pptx-deck skill builds any PowerPoint presentation.
 
 The model writes the content as JSON. Scripts build the files and check every one of them.
