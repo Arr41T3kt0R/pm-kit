@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "pm-kit",
+  "description": "Agent Skills for project management: project plans in Excel with a Gantt chart and MS Project XML, plan review, RAID log, status decks, status emails, meeting minutes and PowerPoint decks. The model writes JSON; Python scripts build every file and check it.",
+  "excludeFolders": ["tests", "evals", ".github", "scripts", "themes"],
+  "excludeFiles": ["CODE_OF_CONDUCT.md", "SECURITY.md"]
+}
