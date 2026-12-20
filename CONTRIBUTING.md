@@ -2,7 +2,7 @@
 
 Thanks for helping. Bug reports, new checks, fixes in the instructions and new eval scenarios are all welcome.
 
-For a security problem, do not open an issue: follow [SECURITY.md](SECURITY.md).
+For a security problem, do not open an issue: follow [SECURITY.md](SECURITY.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Before you start
 
