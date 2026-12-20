@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) settings for the docs site. The same folder is the Docs7 site (docs.json).
+title: pm-kit
+description: Project management skills for any AI agent, even a small text-only model
+theme: jekyll-theme-cayman
+exclude:
+  - docs.json

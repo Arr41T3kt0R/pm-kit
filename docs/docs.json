@@ -1,0 +1,22 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "pm-kit",
+  "colors": {
+    "primary": "#2E70ED"
+  },
+  "favicon": "/images/favicon.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/Arr41T3kt0R/pm-kit"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Guide",
+        "pages": ["index", "QUICKSTART", "DESIGN"]
+      }
+    ]
+  }
+}

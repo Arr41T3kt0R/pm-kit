@@ -1,4 +1,7 @@
-# pm-kit: how the kit works
+---
+title: Design
+description: "How pm-kit is built: principles, file formats, the pm.py and deck.py engines and the checks they run."
+---
 
 A set of skills for a project manager: a plan, a plan review, a risk log, a status deck, a status email and meeting minutes. It works in any harness (Claude Code, Codex, OpenCode) and with models that cannot open images.
 

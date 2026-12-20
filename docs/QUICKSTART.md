@@ -1,4 +1,7 @@
-# Quick start: from a task list to a plan, a review, a status deck and an email
+---
+title: Quick start
+description: "Every step by hand: from plan.json to an Excel plan with a Gantt chart, a plan review, a status deck and a status email, with real script output."
+---
 
 This walk-through runs every step by hand, the way an agent runs it for you. You write one JSON file; the scripts build the Excel plan, the MS Project file, the review, the status deck and the status email, and check each file. Every command and every report below was run on the files shown here.
 
@@ -47,7 +50,7 @@ Every command answers with a report: lines `OK`, `INFO`, `WARN`, `ERR` with an a
 - `milestone: true` needs only `start`.
 - Leave out `today` to calculate statuses for the current date.
 
-All fields, the calendar, holidays and people's capacity are in [`skills/pm-kit/references/plan.md`](../skills/pm-kit/references/plan.md).
+All fields, the calendar, holidays and people's capacity are in [`skills/pm-kit/references/plan.md`](https://github.com/Arr41T3kt0R/pm-kit/blob/main/skills/pm-kit/references/plan.md).
 
 You can also start from an existing file: `$PM plan import Plan.xlsx -o plan.json` reads Excel, CSV, MS Project XML, GanttProject `.gan` or a link.
 
@@ -190,16 +193,16 @@ OK   slide 2 "North is ahead of plan, South has not started"
 Result: errors 0, warnings 0. File: Review.pptx
 ```
 
-Each slide has `rows` of blocks: `text`, `kpi`, `table`, `chart`, `gauge`, `bars`, `scheme`, `roadmap`, `gantt`, `timeline`, `image`. Give the deck `sources` (CSV, Excel or links) and the script checks every number on the slides against them. All block fields are in [`skills/pptx-deck/references/spec.md`](../skills/pptx-deck/references/spec.md).
+Each slide has `rows` of blocks: `text`, `kpi`, `table`, `chart`, `gauge`, `bars`, `scheme`, `roadmap`, `gantt`, `timeline`, `image`. Give the deck `sources` (CSV, Excel or links) and the script checks every number on the slides against them. All block fields are in [`skills/pptx-deck/references/spec.md`](https://github.com/Arr41T3kt0R/pm-kit/blob/main/skills/pptx-deck/references/spec.md).
 
 ## More
 
 | Task | Command | Format |
 |---|---|---|
-| Risk log (RAID) | `$PM raid build raid.json -o RAID.xlsx` | [`raid.md`](../skills/pm-kit/references/raid.md) |
-| Meeting minutes | `$PM note mom meeting.json -o Minutes.md --docx Minutes.docx` | [`meeting.md`](../skills/pm-kit/references/meeting.md) |
+| Risk log (RAID) | `$PM raid build raid.json -o RAID.xlsx` | [`raid.md`](https://github.com/Arr41T3kt0R/pm-kit/blob/main/skills/pm-kit/references/raid.md) |
+| Meeting minutes | `$PM note mom meeting.json -o Minutes.md --docx Minutes.docx` | [`meeting.md`](https://github.com/Arr41T3kt0R/pm-kit/blob/main/skills/pm-kit/references/meeting.md) |
 | Check any Excel file | `$PM xlsx-check Report.xlsx` | |
 | Compare Excel with a source | `$PM xlsx-compare Report.xlsx source.csv` | |
-| Edit an existing deck | `$DECK edit Status.pptx edits.json` | [`spec.md`](../skills/pptx-deck/references/spec.md) |
+| Edit an existing deck | `$DECK edit Status.pptx edits.json` | [`spec.md`](https://github.com/Arr41T3kt0R/pm-kit/blob/main/skills/pptx-deck/references/spec.md) |
 
-Ready examples: [`skills/pm-kit/examples/`](../skills/pm-kit/examples/) and [`skills/pptx-deck/examples/`](../skills/pptx-deck/examples/). How the kit is built: [`DESIGN.md`](DESIGN.md).
+Ready examples: [`skills/pm-kit/examples/`](https://github.com/Arr41T3kt0R/pm-kit/tree/main/skills/pm-kit/examples/) and [`skills/pptx-deck/examples/`](https://github.com/Arr41T3kt0R/pm-kit/tree/main/skills/pptx-deck/examples/). How the kit is built: [`DESIGN.md`](https://github.com/Arr41T3kt0R/pm-kit/blob/main/docs/DESIGN.md).
