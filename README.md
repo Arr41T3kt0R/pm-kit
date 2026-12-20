@@ -69,14 +69,17 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 No terminal? Download the ZIP, unzip it and double-click `Install (Mac).command` or `Install (Windows).bat`. If it says "Python 3 is required", install it from python.org (on Windows, check "Add python.exe to PATH") and run the installer again.
 
-The installer copies all skills to `~/.agents/skills` (Codex, OpenCode), links them into `~/.claude/skills` (Claude Code), adds the commands and the **PM** and **Presentations** agents to OpenCode, adds the commands to Claude Code, and installs the Python packages. It needs Python 3.9 or newer.
+The installer copies all skills to `~/.agents/skills` (Codex, OpenCode, Gemini CLI, DeepSeek Harness and other harnesses that read the [Agent Skills](https://agentskills.io) standard), links them into `~/.claude/skills` (Claude Code), adds the commands and the **PM** and **Presentations** agents to OpenCode, adds the commands to Claude Code, and installs the Python packages. It needs Python 3.9 or newer.
 
 | Harness | How to call |
 |---|---|
 | Claude Code | `/pm` and the other commands, or just ask |
 | Codex | `$pm-kit` or `$pptx-deck`, or just ask |
 | OpenCode | the commands, or switch to the **PM** or **Presentations** agent with Tab |
+| Gemini CLI, DeepSeek Harness and other harnesses with Agent Skills | just ask: the skills are picked up from `~/.agents/skills`; slash commands are for Claude Code and OpenCode only |
 | Anything else | add [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) to `AGENTS.md` or the system prompt |
+
+The skills are harness-neutral: they follow the Agent Skills standard, name no harness, need no harness-specific tool and find each other only through the folder they are read from. Any agent that can read files and run `python3` can use them. [`tests/test_portability.py`](tests/test_portability.py) checks this on every push.
 
 ## Usage
 
@@ -184,7 +187,7 @@ commands/                              OpenCode and Claude Code commands
 adapters/                              Claude Code subagents, AGENTS.md snippet
 docs/DESIGN.md                         how the kit works
 evals/                                 scenarios for a run through a harness
-tests/                                 self-check: test_deck.py, test_pm.py, test_review.py, test_status.py
+tests/                                 self-check: test_deck.py, test_pm.py, test_review.py, test_status.py, test_portability.py
 ```
 
 The model writes only the content. The script does the layout, picks font sizes, checks overflow and reports problems as text with the address of the block. Line breaks are measured with the metrics of the installed font (Arial, Liberation Sans or DejaVu Sans). The design of the kit is in [`docs/DESIGN.md`](docs/DESIGN.md).

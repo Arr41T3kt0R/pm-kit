@@ -1,6 +1,7 @@
 ---
 name: pm-kit
 description: Entry point of the project manager skill set. Picks the right skill - project plan (Excel with a Gantt chart, Google Sheets, MS Project), plan review, RAID risk log, status presentation, status email, meeting minutes - and runs the weekly status cycle. Use when asked to help with a project, a plan, deadlines, risks, a status, a report to management, a project email, MoM; project plan, status report, RAID, minutes of meeting; проект, статус, протокол встречи.
+compatibility: Python 3.9 or newer. Needs the pptx-deck skill and the other skills of the kit installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # pm-kit

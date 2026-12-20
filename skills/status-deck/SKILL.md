@@ -1,6 +1,7 @@
 ---
 name: status-deck
 description: Builds a PowerPoint status presentation of a project from the plan and the risk log - traffic light, key numbers, milestones, plan, shifts, risks, decisions, requests to management - or updates the previous status presentation as a new version. All numbers are calculated from the plan and checked against it. Use when asked for a status in slides, a report to management on a project, updating a status presentation; status deck, project status report slides; статусная презентация.
+compatibility: Python 3.9 or newer. Needs the pm-kit and pptx-deck skills installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # status-deck

@@ -1,6 +1,7 @@
 ---
 name: xlsx-check
 description: Checks an Excel file (.xlsx) for errors - cells with #REF! and #DIV/0!, dates and numbers stored as text, broken formulas, empty rows and merged cells inside a table - and compares an Excel with a Google Sheet, another Excel or a CSV. Use when asked to check a table or an Excel, find errors in a file, make sure a Google Sheet matches the Excel; check spreadsheet, validate xlsx, compare with Google Sheet; проверить Excel.
+compatibility: Python 3.9 or newer. Needs the pm-kit and pptx-deck skills installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # xlsx-check

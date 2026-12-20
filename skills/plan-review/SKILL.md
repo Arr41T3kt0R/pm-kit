@@ -1,6 +1,7 @@
 ---
 name: plan-review
 description: Reviews a project plan like an independent expert - missing links, tasks without an owner, work items that are too long, overdue tasks, shifts against the baseline, overloaded people, a critical path without slack, missing stages - gives a report and, on request, corrects the plan as a new version. Reads a plan from Excel, MS Project (XML), GanttProject, CSV. Use when asked to check a plan, assess the dates, find weak spots, review a plan; review project plan, schedule check; проверить план.
+compatibility: Python 3.9 or newer. Needs the pm-kit and pptx-deck skills installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # plan-review

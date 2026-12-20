@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
-# Installs the pm-kit skill set for Claude Code, Codex and OpenCode.
+# Installs the pm-kit skill set. The skills follow the Agent Skills standard (agentskills.io) and use no
+# harness-specific tools, so one copy serves every harness:
+#   ~/.agents/skills   the shared folder: Codex, OpenCode, Gemini CLI, DeepSeek Harness and other harnesses
+#                      that read the standard
+#   ~/.claude/skills   links to the same folders, for Claude Code
+# Commands and agents below are optional extras for Claude Code and OpenCode; the skills work without them.
+# A harness that reads none of these folders: add adapters/AGENTS.snippet.md to its AGENTS.md or system prompt.
 #   ./install.sh          copies the skills to ~/.agents/skills and connects them to the tools
 #   ./install.sh --link   links to the repository folders (for working on the skills)
 #   ./install.sh --agent  also installs the Claude Code subagents
@@ -53,7 +59,11 @@ fi
 
 PY="${PYTHON:-python3}"
 if command -v "$PY" >/dev/null 2>&1; then
-  "$PY" -c "import pptx, openpyxl" 2>/dev/null || "$PY" -m pip install -q --disable-pip-version-check --user "python-pptx==1.0.2" "openpyxl>=3.1,<4" \
+  PKGS=("python-pptx==1.0.2" "openpyxl>=3.1,<4")
+  PIP=("$PY" -m pip install -q --disable-pip-version-check --user)
+  # the second try is for a Python that refuses user installs without the flag (PEP 668)
+  "$PY" -c "import pptx, openpyxl" 2>/dev/null || "${PIP[@]}" "${PKGS[@]}" 2>/dev/null \
+    || "${PIP[@]}" --break-system-packages "${PKGS[@]}" \
     || echo "Could not install python-pptx and openpyxl: the skills will try again on first use"
   echo "Done."
 else

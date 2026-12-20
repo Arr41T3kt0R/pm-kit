@@ -1,6 +1,7 @@
 ---
 name: project-plan
 description: Builds and updates a project plan - tasks, dates, owners, links, milestones - and puts it into Excel with a Gantt chart, uploads it to Google Sheets with consent, and makes a file for MS Project on request. Reads plans from Excel, CSV, MS Project (XML), GanttProject and from links. Use when asked for a project plan, a schedule, a Gantt chart in Excel, a plan in Google Sheets or MS Project, updating dates; project plan, schedule, gantt in Excel; план проекта, диаграмма Ганта.
+compatibility: Python 3.9 or newer. Needs the pm-kit and pptx-deck skills installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # project-plan

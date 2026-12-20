@@ -1,6 +1,7 @@
 ---
 name: status-note
 description: Writes a draft status email of a project from the plan and the risk log and meeting minutes (MoM) from notes or a transcript - decisions, actions with owners and dates - in Markdown and Word; on request moves the actions into the plan and the decisions into the risk log. Sends nothing. Use when asked for a status email, a project update, meeting minutes, the results of a meeting, MoM; status email, meeting minutes; протокол встречи.
+compatibility: Python 3.9 or newer. Needs the pm-kit and pptx-deck skills installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # status-note

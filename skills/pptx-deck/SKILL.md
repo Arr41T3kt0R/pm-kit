@@ -1,6 +1,7 @@
 ---
 name: pptx-deck
 description: Builds and edits PowerPoint (.pptx) presentations with editable tables, charts, roadmaps and Gantt charts from a task, documents, data or an old .pptx. Works with models that cannot open images, because a script does the layout and the checks. Use when asked for a presentation, slides, a deck, a roadmap, a project schedule, a report in slides, PowerPoint or pptx; make a presentation, slides, deck, roadmap, gantt.
+compatibility: Python 3.9 or newer. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # pptx-deck

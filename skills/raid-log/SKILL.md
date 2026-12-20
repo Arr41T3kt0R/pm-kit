@@ -1,6 +1,7 @@
 ---
 name: raid-log
 description: Keeps the RAID log of a project - risks, assumptions, issues, decisions - with owners, dates, impact and mitigation, builds it into Excel and checks that risks have mitigation and owners and that overdue items are visible. Use when asked for a risk log, a risk register, an issue list, a decision log, RAID; risk register, issue log, decision log; журнал рисков.
+compatibility: Python 3.9 or newer. Needs the pm-kit and pptx-deck skills installed in the same skills folder. Works in any agent harness that reads Agent Skills; no harness-specific tools.
 ---
 
 # raid-log
