@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # Liberation Sans has the metrics of Arial, so text fits the same way as on Mac and Windows.
+      - name: Fonts
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-liberation
+      - name: Dependencies
+        run: python -m pip install -r skills/pptx-deck/requirements.txt -r skills/pm-kit/requirements.txt
+      - name: Tests
+        env:
+          PM_KIT_NO_RECALC: "1"
+        run: python -m unittest discover -s tests -v
+      - name: Build the examples
+        run: |
+          python skills/pm-kit/scripts/pm.py plan build skills/pm-kit/examples/plan.json -o "$RUNNER_TEMP/Plan.xlsx"
+          python skills/pptx-deck/scripts/deck.py build skills/pptx-deck/examples/example.json -o "$RUNNER_TEMP/example.pptx"
