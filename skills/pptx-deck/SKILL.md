@@ -21,7 +21,7 @@ The user wants a finished deck, not technical details. Do all the technical work
 
 ## Workflow
 
-`SKILL_DIR` is the folder you read this file from. Run the commands yourself: `python3 SKILL_DIR/scripts/deck.py ...`, on Windows `python SKILL_DIR\scripts\deck.py ...`. Do not read or edit the script code: everything you need is in this file and in `references/spec.md`. If the script did the wrong thing, tell the user what exactly and go on.
+`SKILL_DIR` is the folder you read this file from. Run the commands yourself: `python3 SKILL_DIR/scripts/deck.py ...`, on Windows `python SKILL_DIR\scripts\deck.py ...`. Do not read or edit the script code: everything you need is in this file and in `references/spec.md`. If the script did the wrong thing, tell the user what exactly and go on. If `python3` (on Windows `python`) is not found, build nothing and tell the user: "This needs Python 3.9 or newer. Install it from https://www.python.org/downloads/ (on Windows tick Add Python to PATH) and let me know". The script installs the packages for PowerPoint and Excel itself on first run.
 
 First choose the mode:
 - the user gave a finished .pptx and asks to fix it (numbers, text, slide order, add a slide) — **edit**, section below;

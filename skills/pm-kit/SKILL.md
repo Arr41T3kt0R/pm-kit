@@ -39,6 +39,7 @@ If two skills fit, start with the one that comes first in the table: a plan is n
 - **Checks.** The script checks every file after the build. Fix `ERR` and build again; fix `WARN` or tell the user why you left it. Hand over a file only without `ERR`.
 - **Versions.** The user's files are not overwritten: the new version is saved next to the old one (`Plan_v2.xlsx`). If the user edited a file the script built, the script also writes `_v2` and says so in an `INFO`. Hand over the file under the name the script gave.
 - **Outside only with consent.** Do not send emails, give a draft. Upload to Google Sheets or Drive only if the user answered "yes".
+- **Python.** If `python3` (on Windows `python`) is not found, do not start the work and tell the user: "This needs Python 3.9 or newer. Install it from https://www.python.org/downloads/ (on Windows tick Add Python to PATH) and let me know". The scripts install the packages for Excel and PowerPoint themselves on first run.
 - **Preview.** If you can open images, look at the slide previews. If you cannot, the text view of the file and the check report are enough: hand over on that basis.
 
 ## Status cycle
