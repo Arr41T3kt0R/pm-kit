@@ -111,9 +111,9 @@ def take_opt(args, name, count=1):
 def read_json(path, what):
     if not os.path.isfile(path):
         raise P.PmError("%s not found: %s" % (what, path))
-    deck, _ = P.pptx_deck()
+    util, _ = P.helpers()
     try:
-        return deck.read_json(path)
+        return util.read_json(path)
     except json.JSONDecodeError as e:
         raise P.PmError("%s: JSON cannot be parsed - line %d, column %d: %s" % (path, e.lineno, e.colno, e.msg))
 

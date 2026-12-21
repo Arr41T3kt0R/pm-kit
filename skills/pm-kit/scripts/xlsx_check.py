@@ -370,7 +370,7 @@ def _values(path):
 
 def _other(other, first_sheet):
     """Other comparison source -> ({sheet: rows}, {sheet: unknown cells}, single_table, note)."""
-    deck, sources = P.pptx_deck()
+    util, sources = P.helpers()
     src = other
     if sources.is_url(other):
         try:
@@ -384,10 +384,10 @@ def _other(other, first_sheet):
         rows, unknown, note = _values(src)
         return rows, unknown, False, note
     if ext == ".csv":
-        return {first_sheet: deck.load_csv(src)}, {}, True, ""
+        return {first_sheet: util.load_csv(src)}, {}, True, ""
     if ext == ".json":
         try:
-            data = deck.read_json(src)
+            data = util.read_json(src)
         except ValueError as e:
             raise P.PmError("%s: JSON cannot be parsed (%s)" % (other, e))
         if isinstance(data, dict) and isinstance(data.get("values"), list):

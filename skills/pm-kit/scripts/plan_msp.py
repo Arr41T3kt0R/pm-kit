@@ -39,7 +39,7 @@ def pristine(path):
 
 def _parse(path):
     """XML file as a tree; a file with DOCTYPE or ENTITY is rejected before parsing."""
-    _, sources = P.pptx_deck()
+    _, sources = P.helpers()
     try:
         sources.reject_dtd(path)
     except sources.SourceError as e:

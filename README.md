@@ -194,6 +194,7 @@ skills/pptx-deck/scripts/deck.py       build, extract, show, edit, pick, preview
 skills/pptx-deck/scripts/edit.py       edits a finished deck into a new version
 skills/pptx-deck/scripts/extract.py    reads pptx, docx, xlsx, pdf, md, csv
 skills/pptx-deck/scripts/sources.py    MS Project XML, GanttProject, links
+skills/pptx-deck/scripts/util.py       JSON, CSV, Excel cells, package self-install; no python-pptx
 skills/pptx-deck/scripts/preview.py    slide images via PowerPoint or LibreOffice
 agents/PM.md, agents/Presentations.md  OpenCode agents
 commands/                              OpenCode and Claude Code commands

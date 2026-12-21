@@ -88,25 +88,28 @@ class Report:
 
 # ---------------------------------------------------------------- files and versions
 
-def pptx_deck():
-    """Loads the sibling pptx-deck skill and returns the deck and sources modules."""
-    path = os.path.normpath(os.path.join(HERE, "..", "..", "pptx-deck", "scripts"))
-    if not os.path.isdir(path):
-        raise PmError("the pptx-deck skill is not next to this one, install the whole pm-kit set")
-    if path not in sys.path:
-        sys.path.insert(0, path)
-    import deck
-    import sources
-    return deck, sources
+def helpers():
+    """The util (JSON, CSV, encoding, self-installing packages) and sources (links, project plans) modules.
+
+    They are in this scripts folder when the skill is installed alone, or in the sibling pptx-deck skill in the whole set.
+    """
+    for path in (HERE, os.path.normpath(os.path.join(HERE, "..", "..", "pptx-deck", "scripts"))):
+        if os.path.isfile(os.path.join(path, "util.py")):
+            if path not in sys.path:
+                sys.path.insert(0, path)
+            import sources
+            import util
+            return util, sources
+    raise PmError("the pptx-deck skill is not next to this one, install the whole pm-kit set")
 
 
 def load(path):
     """plan.json as a dict; read errors become PmError."""
     if not os.path.isfile(path):
         raise PmError("plan file not found: %s" % path)
-    deck, _ = pptx_deck()
+    util, _ = helpers()
     try:
-        plan = deck.read_json(path)
+        plan = util.read_json(path)
     except json.JSONDecodeError as e:
         raise PmError("%s: cannot parse JSON: line %d, column %d: %s" % (path, e.lineno, e.colno, e.msg))
     if not isinstance(plan, dict):
@@ -121,7 +124,7 @@ def save_json(plan, path):
 
 
 def next_version(path):
-    """Path of the next version in the same folder (Plan.xlsx -> Plan_v2.xlsx), like edit.next_version in pptx-deck."""
+    """Path of the next version in the same folder (Plan.xlsx -> Plan_v2.xlsx), like edit.next_version in pptx-util."""
     folder, name = os.path.split(os.path.abspath(path))
     stem, ext = os.path.splitext(name)
     m = VERSION_RE.match(stem)

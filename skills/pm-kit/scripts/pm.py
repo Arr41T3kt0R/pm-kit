@@ -29,7 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-# links, table reading and library self-install live in the neighbouring pptx-deck skill
+# util and sources: in this folder for a skill installed alone, in the sibling pptx-deck skill in the whole set
 sys.path.insert(0, os.path.join(HERE, "..", "..", "pptx-deck", "scripts"))
 
 import plan as P  # noqa: E402
@@ -113,7 +113,7 @@ def cmd_build(args):
 def cmd_import(args):
     import plan_msp
     import plan_xlsx
-    _, sources = P.pptx_deck()
+    _, sources = P.helpers()
     out = opt(args, "-o")
     src, = need(args, 1, "pm.py plan import FILE -o plan.json")
     try:
@@ -194,16 +194,19 @@ def cmd_xlsx_compare(args):
     return xlsx_check.compare(path, other, sheet).print("%s and %s" % (path, other))
 
 
+# engine modules: a skill installed alone has only the ones it needs
+ENGINE = {"plan_xlsx", "plan_msp", "xlsx_check", "raid", "review", "status", "note", "docx_out", "extract"}
+
 COMMANDS = {"plan": cmd_plan, "xlsx-check": cmd_xlsx_check, "xlsx-compare": cmd_xlsx_compare}
 
 
 def main(argv):
     try:
-        deck, _ = P.pptx_deck()
+        util, _ = P.helpers()
     except P.PmError as e:
         print("ERR  %s" % e)
         return 1
-    deck.setup_stdio()
+    util.setup_stdio()
     if len(argv) < 2 or argv[1] in ("-h", "--help"):
         print(__doc__)
         return 0
@@ -211,13 +214,24 @@ def main(argv):
     if cmd in MODULES and cmd not in COMMANDS:
         import importlib
         mod, fn = MODULES[cmd]
-        COMMANDS[cmd] = getattr(importlib.import_module(mod), fn)
+        try:
+            COMMANDS[cmd] = getattr(importlib.import_module(mod), fn)
+        except ModuleNotFoundError as e:
+            if e.name not in ENGINE:
+                raise
+            print("ERR  the «%s» command is not part of this skill" % cmd)
+            return 2
     if cmd not in COMMANDS:
         print("ERR  unknown command \"%s\". Commands: %s\n" % (cmd, ", ".join(list(COMMANDS) + list(MODULES))))
         print(__doc__)
         return 2
     try:
         return COMMANDS[cmd](list(argv[2:]))
+    except ModuleNotFoundError as e:  # a skill installed alone has no modules of other skills: such a command is an error, not a traceback
+        if e.name not in ENGINE:
+            raise
+        print("ERR  the «%s» command is not part of this skill" % cmd)
+        return 2
     except P.PmError as e:
         print("ERR  %s" % e)
         return 1

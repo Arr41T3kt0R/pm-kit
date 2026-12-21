@@ -70,9 +70,9 @@ def load_raid(path):
     """raid.json as a dict {"items": [...]}; a bare list is accepted too."""
     if not os.path.isfile(path):
         raise P.PmError("log file not found: %s" % path)
-    deck, _ = P.pptx_deck()
+    util, _ = P.helpers()
     try:
-        raid = deck.read_json(path)
+        raid = util.read_json(path)
     except json.JSONDecodeError as e:
         raise P.PmError("%s: cannot parse JSON, line %d, column %d: %s" % (path, e.lineno, e.colno, e.msg))
     if isinstance(raid, list):

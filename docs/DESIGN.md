@@ -31,7 +31,7 @@ skills/
   xlsx-check/     check of any Excel file and comparison with a Google Sheet
 ```
 
-The thin skills contain only SKILL.md (and `references/` when needed). The code is in `skills/pm-kit/scripts/`, called as `python3 SKILL_DIR/../pm-kit/scripts/pm.py ...`. From `skills/pptx-deck/scripts/` the pm-kit engine takes the modules `sources.py` (links, project plans), `figures.py` (calculating and checking numbers) and `deck.py` (building slides). The dependency goes one way: pm-kit depends on pptx-deck. If `pptx-deck` is not found next to it, `pm.py` answers `ERR` with a hint to install the whole kit.
+The thin skills contain only SKILL.md (and `references/` when needed). The code is in `skills/pm-kit/scripts/`, called as `python3 SKILL_DIR/../pm-kit/scripts/pm.py ...`. From `skills/pptx-deck/scripts/` the pm-kit engine takes the modules `util.py` (JSON, CSV, Excel cells, package self-install) and `sources.py` (links, project plans); it needs neither `deck.py` nor python-pptx. Only `status-deck` calls the slide build (`deck.py`, `figures.py`). `extract.py` does not depend on `deck.py` either and runs on its own: `extract.py FILE`. The dependency goes one way: pm-kit depends on pptx-deck. If `pptx-deck` is not found next to it, `pm.py` answers `ERR` with a hint to install the whole kit. `util.py` and `sources.py` are looked up in the skill's own `scripts` folder first, so a skill can also carry its own copy of the modules it needs.
 
 All commands except `/pm` and `/pptx-deck` start with `pm-`, because Claude Code already has the built-in `/status` and `/plan`:
 

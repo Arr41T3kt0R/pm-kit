@@ -6,7 +6,7 @@
 The first table row is the header (bold). The marker and the text hash are stored in the file properties (`marker_of`
 reads the marker, `pristine` checks that the text was not edited in Word). Control characters that XML 1.0 forbids are
 removed from the text.
-The file can be read by `extract.py` from pptx-deck (`docx_dump`) and by Word.
+The file can be read by `extract.py` (`docx_dump`) and by Word.
 """
 from __future__ import annotations
 

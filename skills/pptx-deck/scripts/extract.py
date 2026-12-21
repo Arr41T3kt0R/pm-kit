@@ -1,6 +1,6 @@
 """Dumping sources to text for a model without vision.
 
-Called as `deck.py extract FILE [--spec] [--assets DIR] [-o OUT]`; with -o the result is written to a file (UTF-8),
+Called as `deck.py extract FILE` or `extract.py FILE`; in full, `deck.py extract FILE [--spec] [--assets DIR] [-o OUT]`; with -o the result is written to a file (UTF-8),
 without it, to stdout.
 - .pptx: by slide: title, texts, tables and chart data; with --spec a draft spec.json
     for rebuilding in the skill style (pictures are saved to --assets).
@@ -92,8 +92,8 @@ def shape_title(slide):
 
 
 def pptx_dump(path, as_spec, assets):
-    import deck
-    prs = deck.open_presentation(path)
+    import util
+    prs = util.open_presentation(path)
     out, spec = [], {"title": os.path.splitext(os.path.basename(path))[0], "slides": []}
     for i, slide in enumerate(prs.slides, 1):
         tshape, title = shape_title(slide)
@@ -181,8 +181,8 @@ def xlsx_dump(path):
     try:
         import openpyxl
     except ImportError:
-        from deck import _ensure_pptx
-        _ensure_pptx("openpyxl", "openpyxl>=3.1,<4")
+        from util import ensure
+        ensure("openpyxl", "openpyxl>=3.1,<4")
         try:
             import openpyxl
         except ImportError:
@@ -206,8 +206,8 @@ def pdf_dump(path):
 
 
 def main(args):
-    import deck
-    deck.setup_stdio()
+    import util
+    util.setup_stdio()
     if not args:
         print(__doc__)
         return 2
@@ -258,3 +258,8 @@ def main(args):
     else:
         print(text)
     return 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.exit(main(sys.argv[1:]))

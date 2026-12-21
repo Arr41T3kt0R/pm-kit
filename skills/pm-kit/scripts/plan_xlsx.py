@@ -34,8 +34,8 @@ GANTT_FIXED = 6  # Gantt columns before the time scale: task, start, end, status
 
 
 def _openpyxl():
-    deck, _ = P.pptx_deck()
-    deck._ensure_pptx("openpyxl", "openpyxl>=3.1,<4")
+    util, _ = P.helpers()
+    util.ensure("openpyxl", "openpyxl>=3.1,<4")
     try:
         import openpyxl
     except ImportError:
@@ -322,8 +322,8 @@ _HOLIDAY = ("праздник", "holiday")
 
 
 def _words():
-    deck, _ = P.pptx_deck()
-    return list(_EXTRA) + [(k, v) for k, v in deck.RoadmapBlock.COLUMN_WORDS.items()]
+    util, _ = P.helpers()
+    return list(_EXTRA) + [(k, v) for k, v in util.COLUMN_WORDS.items()]
 
 
 def _columns(head):
@@ -389,9 +389,9 @@ def read_plan(path):
     if ext in (".xlsx", ".xlsm"):
         rows, indents, sheet = _read_xlsx(path)
     else:
-        deck, _ = P.pptx_deck()
+        util, _ = P.helpers()
         try:
-            rows, indents, sheet = deck.load_csv(path), None, os.path.basename(path)
+            rows, indents, sheet = util.load_csv(path), None, os.path.basename(path)
         except UnicodeDecodeError:
             raise P.PmError("%s is not UTF-8; save the CSV as \"CSV UTF-8\"" % os.path.basename(path))
     hi = next((i for i, r in enumerate(rows[:15]) if _columns(r)), None)
@@ -399,8 +399,8 @@ def read_plan(path):
         raise P.PmError("%s has no Task column with Start and End (or Milestone); first row: %s" % (
             os.path.basename(path), ", ".join(str(x) for x in rows[0] if x)))
     col = _columns(rows[hi])
-    deck, _ = P.pptx_deck()
-    cs = deck.cell_str
+    util, _ = P.helpers()
+    cs = util.cell_str
     get = lambda r, k: r[col[k]] if k in col and col[k] < len(r) else None
     mdy = {k: _month_first(rows[hi + 1:], col[k], rep, "%s!%s" % (sheet, cs(rows[hi][col[k]])))
            for k in ("start", "end", "bstart", "bend", "date") if k in col}
