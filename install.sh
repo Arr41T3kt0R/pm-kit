@@ -41,10 +41,14 @@ for SRC in "$REPO"/skills/*/; do
 done
 echo "Codex, OpenCode, Gemini CLI, DeepSeek Harness and others read ~/.agents/skills, Claude Code reads ~/.claude/skills"
 
-mkdir -p "$HOME/.config/opencode/commands" "$HOME/.config/opencode/agents"
+mkdir -p "$HOME/.config/opencode/commands"
 cp "$REPO"/commands/*.md "$HOME/.config/opencode/commands/"
-cp "$REPO"/agents/*.md "$HOME/.config/opencode/agents/"
-echo "OpenCode: commands /pm, /pm-plan, /pm-status and others, PM and Presentations modes"
+# the kit installs no primary OpenCode agent; remove the PM and Presentations modes of earlier versions, leave other files alone
+for A in PM Presentations; do
+  F="$HOME/.config/opencode/agents/$A.md"
+  if grep -qE "^tags: \[primary, (project-management|presentations)" "$F" 2>/dev/null; then rm -f "$F"; fi
+done
+echo "OpenCode: commands /pm, /pm-plan, /pm-status and others"
 mkdir -p "$HOME/.claude/commands"
 for C in "$REPO"/commands/*.md; do
   [ "$(basename "$C")" = pptx-deck.md ] || cp "$C" "$HOME/.claude/commands/"  # in Claude Code this name is already taken by the skill

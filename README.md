@@ -80,13 +80,13 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 No terminal? Download the ZIP, unzip it and double-click `Install (Mac).command` or `Install (Windows).bat`. If it says "Python 3 is required", install it from python.org (on Windows, check "Add python.exe to PATH") and run the installer again.
 
-The installer copies all skills to `~/.agents/skills` (Codex, OpenCode, Gemini CLI, DeepSeek Harness and other harnesses that read the [Agent Skills](https://agentskills.io) standard), links them into `~/.claude/skills` (Claude Code), adds the commands and the **PM** and **Presentations** agents to OpenCode, adds the commands to Claude Code, and installs the Python packages. It needs Python 3.9 or newer.
+The installer copies all skills to `~/.agents/skills` (Codex, OpenCode, Gemini CLI, DeepSeek Harness and other harnesses that read the [Agent Skills](https://agentskills.io) standard), links them into `~/.claude/skills` (Claude Code), adds the commands to OpenCode (and removes the **PM** and **Presentations** agents of earlier versions), adds the commands to Claude Code, and installs the Python packages. It needs Python 3.9 or newer.
 
 | Harness | How to call |
 |---|---|
 | Claude Code | `/pm` and the other commands, or just ask |
 | Codex | `$pm-kit` or `$pptx-deck`, or just ask |
-| OpenCode | the commands, or switch to the **PM** or **Presentations** agent with Tab |
+| OpenCode | the commands, or just ask |
 | Gemini CLI, DeepSeek Harness and other harnesses with Agent Skills | just ask: the skills are picked up from `~/.agents/skills`; slash commands are for Claude Code and OpenCode only |
 | Anything else | add [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) to `AGENTS.md` or the system prompt |
 
@@ -196,7 +196,6 @@ skills/pptx-deck/scripts/extract.py    reads pptx, docx, xlsx, pdf, md, csv
 skills/pptx-deck/scripts/sources.py    MS Project XML, GanttProject, links
 skills/pptx-deck/scripts/util.py       JSON, CSV, Excel cells, package self-install; no python-pptx
 skills/pptx-deck/scripts/preview.py    slide images via PowerPoint or LibreOffice
-agents/PM.md, agents/Presentations.md  OpenCode agents
 commands/                              OpenCode and Claude Code commands
 adapters/                              Claude Code subagents, AGENTS.md snippet
 docs/DESIGN.md                         how the kit works

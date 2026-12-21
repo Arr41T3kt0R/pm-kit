@@ -15,9 +15,13 @@ foreach ($Src in Get-ChildItem (Join-Path $Repo "skills") -Directory) {
   Write-Host "Skill $Name"
 }
 $Oc = "$HOME\.config\opencode"
-New-Item -ItemType Directory -Force "$Oc\commands", "$Oc\agents" | Out-Null
+New-Item -ItemType Directory -Force "$Oc\commands" | Out-Null
 Copy-Item (Join-Path $Repo "commands\*.md") "$Oc\commands\" -Force
-Copy-Item (Join-Path $Repo "agents\*.md") "$Oc\agents\" -Force
+# the kit installs no primary OpenCode agent; remove the PM and Presentations modes of earlier versions, leave other files alone
+foreach ($a in "PM", "Presentations") {
+  $f = "$Oc\agents\$a.md"
+  if ((Test-Path $f) -and (Select-String -Quiet -Path $f -Pattern '^tags: \[primary, (project-management|presentations)')) { Remove-Item $f }
+}
 New-Item -ItemType Directory -Force "$HOME\.claude\commands" | Out-Null
 Get-ChildItem (Join-Path $Repo "commands\*.md") | Where-Object { $_.Name -ne "pptx-deck.md" } | Copy-Item -Destination "$HOME\.claude\commands\" -Force
 $Py = Get-Command python -ErrorAction SilentlyContinue
