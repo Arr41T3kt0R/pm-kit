@@ -90,6 +90,8 @@ The installer copies all skills to `~/.agents/skills` (Codex, OpenCode, Gemini C
 | Gemini CLI, DeepSeek Harness and other harnesses with Agent Skills | just ask: the skills are picked up from `~/.agents/skills`; slash commands are for Claude Code and OpenCode only |
 | Anything else | add [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) to `AGENTS.md` or the system prompt |
 
+**Upgrading from 0.1.x in OpenCode.** Earlier versions installed the primary agents **PM** and **Presentations**. Run the new installer to remove them; it leaves other files with these names alone. Or delete `PM.md` and `Presentations.md` from `~/.config/opencode/agents/` (on Windows `%USERPROFILE%\.config\opencode\agents\`) and restart OpenCode.
+
 To see every step by hand, from `plan.json` to the Excel plan, the review, the status deck and the email, with the real reports, read [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
 
 The skills are harness-neutral: they follow the Agent Skills standard, name no harness, need no harness-specific tool and find each other only through the folder they are read from. Any agent that can read files and run `python3` can use them. [`tests/test_portability.py`](tests/test_portability.py) checks this on every push.
