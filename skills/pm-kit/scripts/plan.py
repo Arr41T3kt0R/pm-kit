@@ -144,12 +144,13 @@ def next_version(path):
 
 
 SHA_SEP = " | sha:"
-_CTRL_RE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+# control characters XML 1.0 forbids (all below 0x20 except \t \n \r) and the noncharacters U+FFFE, U+FFFF
+_XML_FORBIDDEN = dict.fromkeys([*range(0x09), 0x0B, 0x0C, *range(0x0E, 0x20), 0xFFFE, 0xFFFF])
 
 
 def xml_clean(s):
     """Text without control characters that XML 1.0 forbids (except \\t \\n \\r): otherwise Word and MS Project cannot open the file."""
-    return _CTRL_RE.sub("", s)
+    return s.translate(_XML_FORBIDDEN)
 
 
 def text_sha(s):
