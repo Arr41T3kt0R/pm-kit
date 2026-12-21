@@ -20,7 +20,7 @@ Copy-Item (Join-Path $Repo "commands\*.md") "$Oc\commands\" -Force
 # the kit installs no primary OpenCode agent; remove the PM and Presentations modes of earlier versions, leave other files alone
 foreach ($a in "PM", "Presentations") {
   $f = "$Oc\agents\$a.md"
-  if ((Test-Path $f) -and (Select-String -Quiet -Path $f -Pattern '^tags: \[primary, (project-management|presentations)')) { Remove-Item $f }
+  if ((Test-Path -LiteralPath $f) -and (Select-String -Quiet -LiteralPath $f -Pattern '^tags: \[primary, (project-management|presentations)')) { Remove-Item $f }
 }
 New-Item -ItemType Directory -Force "$HOME\.claude\commands" | Out-Null
 Get-ChildItem (Join-Path $Repo "commands\*.md") | Where-Object { $_.Name -ne "pptx-deck.md" } | Copy-Item -Destination "$HOME\.claude\commands\" -Force

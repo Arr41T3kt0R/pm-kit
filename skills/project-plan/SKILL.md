@@ -29,7 +29,7 @@ Talk to the user about tasks, dates and people. Do not use the words JSON, scrip
 5. **Show the plan as text:** `pm.py plan show plan.json`. Retell the stages, milestones and the end date to the user and ask if it is all right. No answer: go on.
 6. **Build the Excel:** `pm.py plan build plan.json -o Plan.xlsx`. The script checks the file itself. Fix `ERR` in `plan.json` and build again, at most three times. Then go through the plan review loop in `SKILL_DIR/../pm-kit/references/review-loop.md`: the script, an independent reviewer, fixes, repeat.
 7. **MS Project is needed** (the user mentioned MS Project, ProjectLibre or XML): add `--xml Plan.xml` to step 6 and say how to open it: "Open Plan.xml in MS Project: File → Open, file type XML". The details, including `.mpp` and Mac, are in the "MS Project" section below.
-8. **Ask about Google:** "Upload the plan to Google Sheets?" Do not upload without an answer.
+8. **Ask about Google:** "Upload the plan to Google Sheets?" Do not upload without an answer. If after the review the script named another Excel file, upload and compare that one instead of `Plan.xlsx`.
    - "No": hand over the Excel.
    - "Yes", and you have a Google Drive tool that uploads a file with conversion to a Google Sheet: upload `Plan.xlsx`. Then read all the sheets of the resulting table with the Google Sheets tool (cell values) and save them to `export.json` as `{"Plan": [[...], ...], "Gantt": [[...], ...]}`. Compare: `pm.py xlsx-compare Plan.xlsx export.json`. Retell the differences in plain words. Hand over the link.
    - "Yes", but there is no such tool: explain: "Open drive.google.com, click New → File upload, choose Plan.xlsx, open it and choose File → Save as Google Sheets. Then share it by link and send me the link - I will check that everything came across". When you get the link, compare: `pm.py xlsx-compare Plan.xlsx LINK`.
@@ -58,4 +58,4 @@ If the user edited the Excel by hand or sent a plan in Excel, turn it into a pla
 3. The Excel check passed without `ERR`.
 4. Upload to Google only after a "yes", the comparison is done, the differences are named.
 5. The plan review loop is done: no new blockers, the remaining remarks and questions are named to the user.
-5. If `.mpp` was requested, the user knows why they got XML and how to open it in Project.
+6. If `.mpp` was requested, the user knows why they got XML and how to open it in Project.
