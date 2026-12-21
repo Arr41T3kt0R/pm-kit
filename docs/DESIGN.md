@@ -9,7 +9,7 @@ A set of skills for a project manager: a plan, a plan review, a risk log, a stat
 
 1. The model writes only JSON. Scripts build the files (xlsx, xml, pptx, docx, md), and every script answers with a report of `OK`, `INFO`, `WARN` and `ERR` lines with an address in the JSON (`tasks[3].end`).
 2. After every build the script checks the file. Only a file without `ERR` is handed over.
-3. Branching in the instructions depends only on conditions that can be checked: what the agent can do (open images, has a Google connector, has PowerPoint or LibreOffice), what the user asks for, what the script answered. The instructions say nothing about how strong the model is.
+3. Branching in the instructions depends only on conditions that can be checked: what the agent can do (open images, has a Google connector, has PowerPoint or LibreOffice), what the user asks for, what the script answered. The instructions say nothing about how strong the model is. The one exception is the reviewer in the plan review loop: it takes the strongest model available, or the same one if there is no choice.
 4. A check of the meaning is a required step: a short list of questions in every SKILL.md.
 5. Numbers: source values come only from the sources. Totals, shares, slices and differences are calculated by the script from a query in the JSON. Every number in the output can be traced to a cell or a query, and aggregates are checked against the sources. A number without a source is a `WARN`.
 6. Files are not overwritten: a new version is saved next to the old one (`_v2`, `_v3`). The exception is a file that the same script built from the same JSON (a marker in the file properties) and the file was not edited after the build: the script stores a hash of what it wrote (xlsx: of cell values, in a workbook property; md and xml: in the marker line; docx: of the text; json from `import`: in the `source` key). A file edited by hand gets `_v2` next to it and an `INFO` "file was edited after the build".
@@ -129,6 +129,8 @@ Checks any .xlsx: the file opens; no cells with errors (`#REF!`, `#DIV/0!`, `#VA
 ## Plan review (plan-review)
 
 The script checks, the agent adds remarks about the meaning from the list in SKILL.md.
+
+After every batch of changes to the plan (`project-plan`: build, update, edits from Excel; `plan-review`: fixes by remarks) comes the review loop from `pm-kit/references/review-loop.md`: `pm.py review`, then an independent read-only reviewer compares the plan with the sources and looks for hidden errors. What the sources settle is fixed in a new version; what needs the user's data or decision becomes a question. The loop stops when a round brings no new blockers or important remarks, after three rounds (more only with the user's consent), or when the user asks to stop.
 
 | Check | Level |
 |---|---|

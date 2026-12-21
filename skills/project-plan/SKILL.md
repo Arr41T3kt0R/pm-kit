@@ -27,7 +27,7 @@ Talk to the user about tasks, dates and people. Do not use the words JSON, scrip
    - take dates, owners and names from the sources and the user's answers; do not invent what is missing, ask or leave it empty.
 4. **Check the format:** `pm.py plan check plan.json`. Fix `ERR` and check again.
 5. **Show the plan as text:** `pm.py plan show plan.json`. Retell the stages, milestones and the end date to the user and ask if it is all right. No answer: go on.
-6. **Build the Excel:** `pm.py plan build plan.json -o Plan.xlsx`. The script checks the file itself. Fix `ERR` in `plan.json` and build again, at most three times.
+6. **Build the Excel:** `pm.py plan build plan.json -o Plan.xlsx`. The script checks the file itself. Fix `ERR` in `plan.json` and build again, at most three times. Then go through the plan review loop in `SKILL_DIR/../pm-kit/references/review-loop.md`: the script, an independent reviewer, fixes, repeat.
 7. **MS Project is needed** (the user mentioned MS Project, ProjectLibre or XML): add `--xml Plan.xml` to step 6 and say how to open it: "Open Plan.xml in MS Project: File → Open, file type XML". The details, including `.mpp` and Mac, are in the "MS Project" section below.
 8. **Ask about Google:** "Upload the plan to Google Sheets?" Do not upload without an answer.
    - "No": hand over the Excel.
@@ -42,7 +42,7 @@ Talk to the user about tasks, dates and people. Do not use the words JSON, scrip
 
 ## Edits from Excel
 
-If the user edited the Excel by hand or sent a plan in Excel, turn it into a plan: `pm.py plan import Plan.xlsx -o plan.json`. If `plan.json` already exists, the script writes a new version next to it. Compare the tasks and dates with the old version (`pm.py plan show` for both) and retell the user what changed.
+If the user edited the Excel by hand or sent a plan in Excel, turn it into a plan: `pm.py plan import Plan.xlsx -o plan.json`. If `plan.json` already exists, the script writes a new version next to it. Compare the tasks and dates with the old version (`pm.py plan show` for both) and retell the user what changed. Then go through the plan review loop in `SKILL_DIR/../pm-kit/references/review-loop.md`.
 
 ## MS Project
 
@@ -57,4 +57,5 @@ If the user edited the Excel by hand or sent a plan in Excel, turn it into a pla
 2. Dates and owners come from the sources or the user's answers.
 3. The Excel check passed without `ERR`.
 4. Upload to Google only after a "yes", the comparison is done, the differences are named.
+5. The plan review loop is done: no new blockers, the remaining remarks and questions are named to the user.
 5. If `.mpp` was requested, the user knows why they got XML and how to open it in Project.

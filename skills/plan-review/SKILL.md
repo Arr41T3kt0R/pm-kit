@@ -31,7 +31,7 @@ Talk to the user about the plan and its weak spots. Do not use the words JSON, s
 
 1. The script does the mechanical fixes (links to missing tasks, dates of stages typed by hand, milestone dates): `pm.py review plan.json --fix`. It writes a new version of the plan next to it.
 2. Fix the rest in the new version of `plan.json` yourself, but only what the user agreed to: split a long work item, add a link, assign an owner, add a stage. Do not move dates without consent.
-3. Run the review again and say what is fixed and what is left.
+3. Go through the plan review loop in `SKILL_DIR/../pm-kit/references/review-loop.md`: the script, an independent reviewer, fixes, repeat. Say what is fixed and what is left.
 4. If the plan was in Excel, build a new Excel by `project-plan`, step "Build the Excel".
 
 ## Before you hand over
@@ -39,3 +39,4 @@ Talk to the user about the plan and its weak spots. Do not use the words JSON, s
 1. All `ERR` are named, the main `WARN` are explained in plain words.
 2. Your remarks are separate from the remarks of the review and rest on the plan, the log or the sources.
 3. The original plan is not changed without consent, the fixes are in a new version.
+4. After the fixes the plan review loop is done, the remaining remarks are named.
