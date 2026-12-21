@@ -1,7 +1,7 @@
 {
   "name": "pm-kit",
   "displayName": "pm-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Project management skills for any AI agent, even a small text-only model: Excel plans with a Gantt chart, plan review, risk log, status decks, status emails and meeting minutes.",
   "author": {
     "name": "Aleksandr Vakhrushev",

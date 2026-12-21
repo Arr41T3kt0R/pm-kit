@@ -7,7 +7,7 @@
       "name": "pm-kit",
       "source": "./",
       "description": "Project plans in Excel with a Gantt chart, plan review, risk log, status decks, status emails and meeting minutes, plus PowerPoint decks. Every file is built and checked by scripts.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "productivity",
       "tags": ["project-management", "excel", "powerpoint", "status-report"]
     }
